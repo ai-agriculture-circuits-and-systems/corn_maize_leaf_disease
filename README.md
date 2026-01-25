@@ -1,36 +1,49 @@
 # Corn Maize Leaf Disease Classification
 
-[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
-[![Version](https://img.shields.io/badge/version-1.0.0-blue.svg)](#changelog)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-green?logo=creativecommons&logoColor=white)](https://creativecommons.org/licenses/by/4.0/)
+[![Version](https://img.shields.io/badge/version-1.0.0-blue?logo=semver&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease)
+[![GitHub stars](https://img.shields.io/github/stars/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Stars&color=orange&labelColor=orange&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease)
+[![GitHub forks](https://img.shields.io/github/forks/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Forks&color=yellow&labelColor=yellow&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease)
+[![GitHub watchers](https://img.shields.io/github/watchers/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Watchers&color=cyan&labelColor=cyan&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease)
+[![GitHub issues](https://img.shields.io/github/issues/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Issues&color=red&labelColor=red&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease/issues)
+[![GitHub pull requests](https://img.shields.io/github/issues-pr/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=PRs&color=lime&labelColor=lime&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease/pulls)
+[![GitHub contributors](https://img.shields.io/github/contributors/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Contributors&color=purple&labelColor=purple&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease/graphs/contributors)
+[![GitHub last commit](https://img.shields.io/github/last-commit/your-repo/corn_maize_leaf_disease?style=flat&logo=github&label=Last%20Commit&color=gray&labelColor=gray&logoColor=white)](https://github.com/your-repo/corn_maize_leaf_disease/commits)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.xxxxx-indigo?logo=doi&logoColor=white)](https://doi.org/10.5281/zenodo.xxxxx)
 
 A dataset of corn/maize leaf images for disease classification, collected and organized for computer vision and deep learning research in agricultural applications.
 
-- Project page: `https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset`
+- **Project page**: `https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset`
+- **Dataset repository**: `https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset`
 
 ## TL;DR
 
-- **Task**: classification (four classes: `healthy`, `gray_leaf_spot`, `common_rust`, `blight`)
+- **Task**: Classification (four classes: `healthy`, `gray_leaf_spot`, `common_rust`, `blight`)
 - **Modality**: RGB
-- **Platform**: handheld/field
-- **Real/Synthetic**: real
+- **Platform**: Handheld/field
+- **Real/Synthetic**: Real
 - **Images**: 4,188 labeled images
-- **Classes**: 4
+- **Classes**: 4 disease categories
+  - `healthy`: 1,162 images
+  - `gray_leaf_spot`: 574 images
+  - `common_rust`: 1,306 images
+  - `blight`: 1,146 images
 - **Resolution**: 256×256 pixels (most images)
 - **Annotations**: COCO JSON (image-level via full-image boxes)
 - **License**: CC BY 4.0 (see LICENSE)
-- **Citation**: see below
+- **Citation**: See below
 
-## Table of contents
+## Table of Contents
 
 - [Download](#download)
-- [Dataset structure](#dataset-structure)
-- [Sample images](#sample-images)
-- [Annotation schema](#annotation-schema)
-- [Stats and splits](#stats-and-splits)
-- [Quick start](#quick-start)
-- [Evaluation and baselines](#evaluation-and-baselines)
-- [Datasheet (data card)](#datasheet-data-card)
-- [Known issues and caveats](#known-issues-and-caveats)
+- [Dataset Structure](#dataset-structure)
+- [Sample Images](#sample-images)
+- [Annotation Schema](#annotation-schema)
+- [Stats and Splits](#stats-and-splits)
+- [Quick Start](#quick-start)
+- [Evaluation and Baselines](#evaluation-and-baselines)
+- [Datasheet (Data Card)](#datasheet-data-card)
+- [Known Issues and Caveats](#known-issues-and-caveats)
 - [License](#license)
 - [Citation](#citation)
 - [Changelog](#changelog)
@@ -39,10 +52,10 @@ A dataset of corn/maize leaf images for disease classification, collected and or
 ## Download
 
 - **Original dataset**: `https://www.kaggle.com/datasets/smaranjitghose/corn-or-maize-leaf-disease-dataset`
-- This repo hosts structure and conversion scripts only; place the downloaded folders under this directory.
-- **Local license file**: see `LICENSE` (CC BY 4.0).
+- **This repository**: Hosts structure and conversion scripts only; place the downloaded folders under this directory.
+- **Local license file**: See `LICENSE` (CC BY 4.0).
 
-## Dataset structure
+## Dataset Structure
 
 This dataset follows the standardized dataset structure specification with subcategory organization:
 
@@ -95,7 +108,7 @@ corn_maize_leaf_disease/
 
 - Splits: Each subcategory has its own `sets/` directory with split files (`train.txt`, `val.txt`, `test.txt`, `all.txt`, `train_val.txt`) listing image basenames (no extension). If missing, all images are used.
 
-## Sample images
+## Sample Images
 
 Below are example images for each category in this dataset. Paths are relative to this README location.
 
@@ -134,7 +147,7 @@ Below are example images for each category in this dataset. Paths are relative t
   </tr>
 </table>
 
-## Annotation schema
+## Annotation Schema
 
 - **CSV per-image schemas** (stored under each category's `csv/` folder):
   - Classification task: columns include `item, x, y, width, height, label` (full-image bounding box: `[0, 0, image_width, image_height]`).
@@ -176,7 +189,7 @@ Below are example images for each category in this dataset. Paths are relative t
 
 - **Label maps**: `corn_leaves/labelmap.json` defines the category mapping; the provided converter normalizes to 4 categories (healthy=1, gray_leaf_spot=2, common_rust=3, blight=4).
 
-## Stats and splits
+## Stats and Splits
 
 - **Total images**: 4,188
   - Healthy: 1,162 images
@@ -191,48 +204,94 @@ Below are example images for each category in this dataset. Paths are relative t
 
 **Note**: The dataset is slightly imbalanced, with Common Rust having the most samples and Gray Leaf Spot having the fewest.
 
-## Quick start
+## Quick Start
 
-**Python (COCO)**:
+### Using COCO API
+
 ```python
 from pycocotools.coco import COCO
-coco = COCO("annotations/corn_leaves_instances_train.json")
+import json
+
+# Load COCO annotations
+coco = COCO('annotations/corn_leaves_instances_train.json')
+
+# Get all image IDs
 img_ids = coco.getImgIds()
-img = coco.loadImgs(img_ids[0])[0]
-ann_ids = coco.getAnnIds(imgIds=img['id'])
+
+# Get annotations for first image
+ann_ids = coco.getAnnIds(imgIds=img_ids[0])
 anns = coco.loadAnns(ann_ids)
+
+# Load image info
+img_info = coco.loadImgs(img_ids[0])[0]
+print(f"Image: {img_info['file_name']}")
+print(f"Size: {img_info['width']}x{img_info['height']}")
 ```
 
-**Convert CSV to COCO JSON**:
+### Converting to COCO format
+
+If you need to regenerate COCO annotations from CSV files:
+
 ```bash
-python scripts/convert_to_coco.py --root . --out annotations --category corn_leaves --splits train val test
+python scripts/convert_to_coco.py --root . --out annotations \
+    --category corn_leaves --splits train val test
 ```
 
-**Dependencies**:
+### Dependencies
+
+**Required**:
+- `Pillow>=9.5` (for image processing)
+
+**Optional**:
+- `pycocotools>=2.0.7` (for COCO API)
+
+Install with:
 ```bash
-python -m pip install pillow
+pip install -r requirements.txt
 ```
 
-**Optional for the COCO API example**:
-```bash
-python -m pip install pycocotools
-```
+## Evaluation and Baselines
 
-## Evaluation and baselines
+- **Primary metric**: Classification accuracy
+- **Baseline results**: See Kaggle dataset page for baseline results.
 
-- **Metric**: Accuracy for classification; report F1 for historical comparison if desired.
-- **Reference results**: See Kaggle dataset page for baseline results.
+## Datasheet (Data Card)
 
-## Datasheet (data card)
+### Motivation
 
-- **Motivation**: Corn leaf disease classification to help farmers quickly identify plant diseases to prevent crop loss and ensure food security.
-- **Composition**: RGB images of corn/maize leaves; 4 classes (healthy, gray_leaf_spot, common_rust, blight).
-- **Collection process**: Field images of corn leaves collected from various sources; part of Kaggle dataset.
-- **Preprocessing**: Images standardized to 256×256 pixels; COCO JSON produced by script.
-- **Distribution**: Data hosted on Kaggle; this repo provides ancillary scripts and standardized structure.
-- **Maintenance**: Community contributions via issue tracker.
+This dataset was created to support research in automated corn leaf disease detection and classification, which is crucial for helping farmers quickly identify plant diseases to prevent crop loss and ensure food security.
 
-## Known issues and caveats
+### Composition
+
+The dataset consists of:
+- **Image types**: RGB images of corn/maize leaves showing various disease conditions
+- **Categories**: 4 classes (healthy, gray_leaf_spot, common_rust, blight)
+- **Annotation format**: Full-image bounding boxes for classification tasks
+
+### Collection Process
+
+- **Source**: Field images of corn leaves collected from various sources; part of Kaggle dataset
+- **Annotation tool**: Custom script generating COCO format annotations
+- **Validation**: Manual validation of images and annotations
+
+### Preprocessing
+
+- Images standardized to 256×256 pixels
+- COCO JSON annotations produced by conversion script
+- Full-image bounding boxes used for classification tasks
+
+### Distribution
+
+- Dataset is distributed under CC BY 4.0 license
+- Original data hosted on Kaggle
+- This repository provides ancillary scripts and standardized structure
+
+### Maintenance
+
+- Dataset structure has been standardized according to the dataset structure specification
+- COCO format annotations are generated from CSV files using the provided conversion script
+
+## Known Issues and Caveats
 
 - **Classification task**: This is a classification dataset. Each image has a full-image bounding box annotation indicating its class.
 - **Dataset imbalance**: The dataset is slightly imbalanced, with Common Rust having the most samples (1,306) and Gray Leaf Spot having the fewest (574).
